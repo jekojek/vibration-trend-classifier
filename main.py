@@ -109,7 +109,9 @@ def C(t,v):
    if d>g:g,b=d,i
   if b>=0:
    x=V[b];h=M(V[b+1:]);w=[10**y for y in L if y is not None and y<=x];z=sum(1 for y in L if y is not None and y<=x)
-   if g>=.15 and M(w)<=.15 and 10**x<=.3 and 10**x<=.45*(10**h) and z<=.6*len(V) and z>3:F=x
+   if g>=.15 and M(w)<=.15 and 10**x<=.3 and 10**x<=.45*(10**h) and z<=.6*len(V) and z>3:
+    y=[t[i]for i in range(n)if L[i]is not None and L[i]<=x];u=[t[i]for i in range(n)if L[i]is not None and L[i]>x]
+    if not(y and u and max(y)<min(u) and len(u)>=15 and u[-1]-u[0]>=14):F=x
  A=[i for i in range(n)if L[i] is not None and(F is None or L[i]>F)]
  if not A:return'insufficient_data',None
  if len(A)<15 or t[A[-1]]-t[A[0]]<14:return'insufficient_data',None
